@@ -42,10 +42,77 @@ const spacing = {
   35: "448px",
 };
 
+// Renmat Studio Brand Colors
+const renmatColors = {
+  // Primary Brand Colors
+  renmatRed: "#D90429",
+  renmatRedDark: "#B80321",
+  renmatRedLight: "#E61C3D",
+
+  // Neutrals - Premium White/Gray Palette
+  white: "#FFFFFF",
+  softWhite: "#F7F7F8",
+  softWhite2: "#F5F5F7",
+  lightGray: "#E5E7EB",
+  lightGray2: "#D9DCE0",
+  mediumGray: "#A8AEB4",
+  darkGray: "#6B7280",
+  charcoal: "#18181B",
+  charcoalDark: "#0F0F10",
+  black: "#000000",
+
+  // Semantic Status Colors
+  successGreen: "#10B981",
+  successGreenLight: "#D1F4E0",
+  warningAmber: "#F59E0B",
+  warningAmberLight: "#FEF3C7",
+  dangerRed: "#EF4444",
+  dangerRedLight: "#FEE2E2",
+  infoBlue: "#3B82F6",
+  infoBlueLight: "#DBEAFE",
+
+  // Background Colors
+  bgPanel: "#FFFFFF",
+  bgPrimary: "#F7F7F8",
+  bgSecondary: "#F5F5F7",
+  bgHover: "#EFEFEF",
+  bgActive: "#E5E7EB",
+  bgDisabled: "#F9F9FB",
+  bgOverlay: "rgba(15, 15, 16, 0.8)",
+  bgTooltip: "#18181B",
+
+  // Border Colors
+  borderMain: "#E5E7EB",
+  borderSubtle: "#F0F0F2",
+  borderAccent: "#D90429",
+  borderFocus: "#D90429",
+
+  // Text Colors
+  textPrimary: "#0F0F10",
+  textSecondary: "#6B7280",
+  textSubtle: "#A8AEB4",
+  textDisabled: "#D9DCE0",
+  textInverse: "#FFFFFF",
+  textAccent: "#D90429",
+
+  // Shadows - Premium, subtle
+  shadowXs: "0px 1px 2px rgba(15, 15, 16, 0.05)",
+  shadowSm: "0px 1px 3px rgba(15, 15, 16, 0.1), 0px 1px 2px rgba(15, 15, 16, 0.06)",
+  shadowMd: "0px 4px 6px rgba(15, 15, 16, 0.1), 0px 2px 4px rgba(15, 15, 16, 0.06)",
+  shadowLg: "0px 10px 15px rgba(15, 15, 16, 0.1), 0px 4px 6px rgba(15, 15, 16, 0.05)",
+  shadowXl: "0px 20px 25px rgba(15, 15, 16, 0.1), 0px 8px 10px rgba(15, 15, 16, 0.04)",
+};
+
 const { styled, css, getCssText, globalCss, keyframes, config, reset } =
   createStitches({
     theme: {
-      colors: figma.color,
+      colors: {
+        // Renmat Brand Colors
+        ...renmatColors,
+        
+        // Maintain figma colors for compatibility
+        ...figma.color,
+      },
       fonts: {
         ...figma.fontFamilies,
         sans: figma.fontFamilies.inter,
@@ -84,6 +151,9 @@ const { styled, css, getCssText, globalCss, keyframes, config, reset } =
         5: "5px",
         6: "6px",
         7: "8px",
+        8: "10px",
+        9: "12px",
+        10: "14px",
         round: "50%",
         pill: "9999px",
       },
@@ -93,8 +163,18 @@ const { styled, css, getCssText, globalCss, keyframes, config, reset } =
       easing: {
         easeOutQuart: "cubic-bezier(0.25, 1, 0.5, 1)",
         easeOut: "cubic-bezier(0.16, 1, 0.3, 1)",
+        easeInOut: "cubic-bezier(0.4, 0, 0.2, 1)",
+        easeIn: "cubic-bezier(0.4, 0, 1, 1)",
       },
-      shadows: figma.boxShadow,
+      shadows: {
+        ...figma.boxShadow,
+        // Add Renmat premium shadows
+        xs: renmatColors.shadowXs,
+        sm: renmatColors.shadowSm,
+        md: renmatColors.shadowMd,
+        lg: renmatColors.shadowLg,
+        xl: renmatColors.shadowXl,
+      },
 
       // Semantic values
       panel: {
