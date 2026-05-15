@@ -1,6 +1,8 @@
 /**
  * Implementation of the "Button" component from:
  * https://www.figma.com/file/sfCE7iLS0k25qCxiifQNLE/%F0%9F%93%9A-Webstudio-Library?node-id=4%3A2709
+ *
+ * Renmat Studio - Premium Button Styling
  */
 
 import {
@@ -30,66 +32,93 @@ type ButtonColor = (typeof colors)[number];
 
 type ButtonState = "auto" | "hover" | "focus" | "pressed" | "pending";
 
+// Renmat Studio color mappings
 const backgrounds: Record<ButtonColor, string> = {
-  primary: theme.colors.backgroundPrimary,
-  neutral: theme.colors.backgroundNeutralMain,
-  "neutral-destructive": theme.colors.backgroundNeutralMain,
-  destructive: theme.colors.backgroundDestructiveMain,
-  positive: theme.colors.backgroundSuccessMain,
-  ghost: theme.colors.backgroundHover,
-  dark: theme.colors.backgroundTopbar,
-  gradient: theme.colors.backgroundGradientPrimary,
-  "dark-ghost": theme.colors.backgroundTopbar,
+  primary: theme.colors.renmatRed,
+  neutral: theme.colors.softWhite2,
+  "neutral-destructive": theme.colors.softWhite2,
+  destructive: theme.colors.dangerRed,
+  positive: theme.colors.successGreen,
+  ghost: "transparent",
+  dark: theme.colors.charcoal,
+  gradient: `linear-gradient(135deg, ${theme.colors.renmatRed}, #B80321)`,
+  "dark-ghost": "transparent",
 };
 
 const foregrounds: Record<ButtonColor, string> = {
-  primary: theme.colors.foregroundContrastMain,
-  destructive: theme.colors.foregroundContrastMain,
-  "neutral-destructive": theme.colors.foregroundDestructive,
-  positive: theme.colors.foregroundContrastMain,
-  neutral: theme.colors.foregroundMain,
-  ghost: theme.colors.foregroundMain,
-  dark: theme.colors.foregroundContrastMain,
-  gradient: theme.colors.foregroundContrastMain,
-  "dark-ghost": theme.colors.foregroundContrastMain,
+  primary: theme.colors.white,
+  destructive: theme.colors.white,
+  "neutral-destructive": theme.colors.charcoal,
+  positive: theme.colors.white,
+  neutral: theme.colors.charcoal,
+  ghost: theme.colors.charcoal,
+  dark: theme.colors.white,
+  gradient: theme.colors.white,
+  "dark-ghost": theme.colors.charcoal,
 };
 
 const perColorStyle = (variant: ButtonColor) => ({
-  background:
-    variant === "ghost" || variant === "dark-ghost"
-      ? "transparent"
-      : backgrounds[variant],
-  color:
-    variant === "dark-ghost"
-      ? theme.colors.foregroundSubtle
-      : foregrounds[variant],
+  background: backgrounds[variant],
+  color: foregrounds[variant],
+  border: `1px solid ${
+    variant === "ghost" ? theme.colors.borderMain : "transparent"
+  }`,
 
   "&[data-state=auto]:hover, &[data-state=hover]": {
     color: foregrounds[variant],
     background:
       variant === "gradient"
-        ? `linear-gradient(${theme.colors.backgroundButtonHover}, ${theme.colors.backgroundButtonHover}), ${backgrounds[variant]}`
-        : `oklch(from ${backgrounds[variant]} l c h / 0.8)`,
+        ? `linear-gradient(135deg, #B80321, #970218)`
+        : variant === "ghost"
+        ? theme.colors.bgHover
+        : variant === "dark-ghost"
+        ? theme.colors.bgHover
+        : `${
+            variant === "primary"
+              ? theme.colors.renmatRedDark
+              : variant === "destructive"
+              ? "#DC2020"
+              : variant === "positive"
+              ? "#059669"
+              : variant === "neutral"
+              ? theme.colors.lightGray
+              : variant === "dark"
+              ? theme.colors.charcoalDark
+              : backgrounds[variant]
+          }`,
+    border: variant === "ghost" ? `1px solid ${theme.colors.borderSubtle}` : undefined,
+    boxShadow: variant !== "ghost" && variant !== "dark-ghost" ? theme.colors.shadowSm : undefined,
   },
 
   "&[data-state=auto]:focus-visible, &[data-state=focus]": {
     color: foregrounds[variant],
-    outline: `1px solid ${theme.colors.borderFocus}`,
-    outlineOffset: "1px",
+    outline: `2px solid ${theme.colors.renmatRed}`,
+    outlineOffset: "2px",
   },
 
   "&[data-state=auto]:active, &[data-state=pressed]": {
     color: foregrounds[variant],
     background:
       variant === "gradient"
-        ? `linear-gradient(${theme.colors.backgroundButtonPressed}, ${theme.colors.backgroundButtonPressed}), ${backgrounds[variant]}`
-        : `oklch(from ${backgrounds[variant]} l c h / 0.8)`,
+        ? `linear-gradient(135deg, #970218, #7A0114)`
+        : variant === "primary"
+        ? theme.colors.renmatRedDark
+        : variant === "destructive"
+        ? "#C71F1F"
+        : variant === "positive"
+        ? "#047857"
+        : variant === "dark"
+        ? theme.colors.charcoalDark
+        : backgrounds[variant],
   },
 
   "&:disabled:not([data-state=pending]), &[data-state=disabled], &[aria-disabled=true], &[aria-disabled=true]:hover, &[aria-disabled=true]:visited":
     {
-      background: theme.colors.backgroundButtonDisabled,
-      color: theme.colors.foregroundDisabled,
+      background: theme.colors.bgDisabled,
+      color: theme.colors.textDisabled,
+      border: `1px solid ${theme.colors.borderSubtle}`,
+      cursor: "not-allowed",
+      opacity: "0.6",
     },
 
   "&[data-state=pending]": {
@@ -106,10 +135,13 @@ export const buttonStyle = css({
   alignItems: "center",
   justifyContent: "center",
   gap: theme.spacing[2],
-  padding: `0 ${theme.spacing[3]}`,
+  padding: `0 ${theme.spacing[4]}`,
   height: theme.sizes.controlHeight,
-  borderRadius: theme.borderRadius[4],
+  borderRadius: theme.borderRadius[6],
   whiteSpace: "nowrap",
+  fontWeight: "500",
+  transition: "all 0.2s cubic-bezier(0.4, 0, 0.2, 1)",
+  cursor: "pointer",
 
   variants: {
     color: {
